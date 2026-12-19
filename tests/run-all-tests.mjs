@@ -53,7 +53,7 @@ async function testCoreMotion() {
 async function testStylesCatalogAndDeterminism() {
   console.log("\n[2/7] Styles Catalog Schema & Static Determinism Audit");
   const styles = loadAllStyles();
-  assert.equal(styles.length, 100, `Expected 100 styles, found ${styles.length}`);
+  assert.equal(styles.length, 102, `Expected 102 styles, found ${styles.length}`);
 
   const seenIds = new Set();
   const stations = new Set();
@@ -325,7 +325,7 @@ async function testDocsAndReadmes() {
 async function testRepoCliAndTrailer() {
   console.log("\n[8/8] Instant Repo-to-Video CLI & Official 22s Sizzle Trailer Checks");
   const listOut = execFileSync(process.execPath, [path.join(REPO_ROOT, "bin/cli.mjs"), "list"], { encoding: "utf-8" });
-  assert.ok(listOut.includes("100 Deterministic Templates"), "CLI list should report 100 templates");
+  assert.ok(listOut.includes("102 Deterministic Templates"), "CLI list should report 102 templates");
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../core/repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);

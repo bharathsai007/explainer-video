@@ -1,0 +1,43 @@
+{
+  "id": "satellite-logistics-desk",
+  "station": "05-finance-maps",
+  "stationTitleEn": "Business, Money & Global Maps",
+  "stationTitleZh": "商业拆解、财富逻辑与全球地图",
+  "order": 101,
+  "titleEn": "Satellite Logistics Desk",
+  "titleZh": "卫星地图物流纪录片",
+  "taglineEn": "Satellite-textured maps with red routes and serif pin plates, cut against highlighted documents, pictogram counts and blue stat blocks.",
+  "taglineZh": "卫星质感地图、红色航线与衬线地名牌，穿插荧光笔划线文件、象形图计数与蓝色数据块。",
+  "palette": [
+    "#0E2733",
+    "#123A63",
+    "#E23B3B",
+    "#F28C28",
+    "#5BB8F0",
+    "#FFE14A"
+  ],
+  "bgm": "docu_drone",
+  "bestForEn": [
+    "Logistics, shipping & supply-chain documentaries",
+    "Geopolitics and military-logistics explainers",
+    "Trade-route, shortage and infrastructure stories"
+  ],
+  "bestForZh": [
+    "物流、航运与供应链纪录片",
+    "地缘政治与军事后勤解析",
+    "贸易航线、短缺与基础设施叙事"
+  ],
+  "demoTitleEn": "Six Days, One Ship: How a Single Canal Stalled World Trade",
+  "demoTitleZh": "六天，一艘船：一条运河如何卡住全球贸易",
+  "duration": 20,
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "Procedural Satellite Terrain",
+    "Geographic Keyframe Camera",
+    "Pictogram Grid"
+  ]
+}

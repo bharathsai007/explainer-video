@@ -1,4 +1,4 @@
-# Style Index · 100 Pure-Code Explainer & 3D Launch Styles (8 Visual Worlds)
+# Style Index · 102 Pure-Code Explainer & 3D Launch Styles (8 Visual Worlds)
 
 > Auto-generated from `styles/*/style.json`. Every style natively supports **16:9 YouTube** and **9:16 Shorts** at **$0 image API cost**.
 
@@ -94,6 +94,7 @@
 | 68 | [`billionaire-equity-pie`](billionaire-equity-pie/STYLE.md) | **Cap-Table Dilution From Seed to IPO**<br>创业股权稀释与百亿敲钟 | *The Slice That Grew 9,600×* | Founder equity stories, Venture funding rounds | `editorial_pulse` |
 | 69 | [`subscription-trap-leak`](subscription-trap-leak/STYLE.md) | **Death by 12 Subscriptions**<br>隐形订阅漏斗账单拆解 | *Twelve Tiny Valves* | Household cash-flow stories, Auto-renewal audits | `bento_warm` |
 | 70 | [`empire-territory-timelapse`](empire-territory-timelapse/STYLE.md) | **Market Conquest Map Timelapse**<br>商业版图十年扩张延时 | *How One Depot Took 74%* | Market concentration stories, Regional rollout timelines | `kinetic_drums` |
+| 101 | [`satellite-logistics-desk`](satellite-logistics-desk/STYLE.md) | **Satellite Logistics Desk**<br>卫星地图物流纪录片 | *Six Days, One Ship: How a Single Canal Stalled World Trade* | Logistics, shipping & supply-chain documentaries, Geopolitics and military-logistics explainers | `docu_drone` |
 
 ## 06 · How Things Work & 3D Cutaways (万物原理与三维视觉奇观)
 
@@ -109,6 +110,7 @@
 | 59 | [`submarine-depth-descent`](submarine-depth-descent/STYLE.md) | **Deep Ocean Trench Descent**<br>马里亚纳万米深海下潜 | *Where the Sunlight Runs Out* | Ocean depth comparisons, Deep-sea expedition stories | `docu_drone` |
 | 60 | [`jet-flight-corridor`](jet-flight-corridor/STYLE.md) | **No-Fly Zone Terrain Profile**<br>高原禁飞区三维地形剖面 | *The Mountain Below Cruise Altitude* | Terrain-clearance explainers, Aviation contingency stories | `editorial_pulse` |
 | 91 | [`dopamine-brain-spike`](dopamine-brain-spike/STYLE.md) | **Cheap Dopamine Spike & Baseline Crash**<br>多巴胺暴涨与基线崩塌机制 | *After the spike* | Reward-system explainers, Habit psychology essays | `editorial_pulse` |
+| 102 | [`marker-doodle-pov`](marker-doodle-pov/STYLE.md) | **Marker Doodle POV Explainer**<br>马克笔涂鸦第二人称科普 | *What It's Like to Fall Into a Volcano* | "What it's like to…" and "Every way you can…" science lists, Dark-comedy biology, space and geology explainers | `bento_warm` |
 
 ## 07 · Mindset, Psychology & Books (认知心理、自律觉醒与拆书)
 
