@@ -4377,6 +4377,49 @@ window.EXPLAINER_GALLERY_DATA = {
             "referenceTitle": "The Napoleonic Wars - OverSimplified (Part 2)"
           },
           "order": 84
+        },
+        {
+          "id": "satellite-logistics-desk",
+          "station": "05-finance-maps",
+          "stationTitleEn": "Business, Money & Global Maps",
+          "stationTitleZh": "商业拆解、财富逻辑与全球地图",
+          "order": 133,
+          "titleEn": "Satellite Logistics Desk",
+          "titleZh": "卫星地图物流纪录片",
+          "taglineEn": "Satellite-textured maps with red routes and serif pin plates, cut against highlighted documents, pictogram counts and blue stat blocks.",
+          "taglineZh": "卫星质感地图、红色航线与衬线地名牌，穿插荧光笔划线文件、象形图计数与蓝色数据块。",
+          "palette": [
+            "#0E2733",
+            "#123A63",
+            "#E23B3B",
+            "#F28C28",
+            "#5BB8F0",
+            "#FFE14A"
+          ],
+          "bgm": "docu_drone",
+          "bestForEn": [
+            "Logistics, shipping & supply-chain documentaries",
+            "Geopolitics and military-logistics explainers",
+            "Trade-route, shortage and infrastructure stories"
+          ],
+          "bestForZh": [
+            "物流、航运与供应链纪录片",
+            "地缘政治与军事后勤解析",
+            "贸易航线、短缺与基础设施叙事"
+          ],
+          "demoTitleEn": "Six Days, One Ship: How a Single Canal Stalled World Trade",
+          "demoTitleZh": "六天，一艘船：一条运河如何卡住全球贸易",
+          "duration": 20,
+          "supports": [
+            "16:9",
+            "9:16"
+          ],
+          "tech": [
+            "Canvas 2D",
+            "Procedural Satellite Terrain",
+            "Geographic Keyframe Camera",
+            "Pictogram Grid"
+          ]
         }
       ]
     },
@@ -6254,6 +6297,50 @@ window.EXPLAINER_GALLERY_DATA = {
             "referenceTitle": "NASA Finds New Structures at Solar System’s Edge"
           },
           "order": 117
+        },
+        {
+          "id": "marker-doodle-pov",
+          "station": "06-science-3d",
+          "stationTitleEn": "How Things Work & 3D Cutaways",
+          "stationTitleZh": "万物原理与三维视觉奇观",
+          "order": 134,
+          "titleEn": "Marker Doodle POV Explainer",
+          "titleZh": "马克笔涂鸦第二人称科普",
+          "taglineEn": "White-page marker doodles: tiny white-fill characters with one black line, black number cards, hand-printed title cards, a photo with a caps label, and cutaway scenes that put 'you' inside the subject.",
+          "taglineZh": "白底马克笔涂鸦：白色填充、单一黑线的小人物，黑底序号卡、手写标题卡、配大写标签的照片，以及把“你”放进主体内部的剖面场景。",
+          "palette": [
+            "#FFFFFF",
+            "#111111",
+            "#FF7A1A",
+            "#A9744A",
+            "#FF8A00",
+            "#FFD400"
+          ],
+          "bgm": "bento_warm",
+          "bestForEn": [
+            "\"What it's like to…\" and \"Every way you can…\" science lists",
+            "Dark-comedy biology, space and geology explainers",
+            "Second-person stories told with a mascot host"
+          ],
+          "bestForZh": [
+            "“如果你……会怎样”与“……的每一种方式”科普盘点",
+            "黑色幽默的生物、太空与地质解说",
+            "由吉祥物主持的第二人称故事"
+          ],
+          "demoTitleEn": "What It's Like to Fall Into a Volcano",
+          "demoTitleZh": "掉进火山是什么感觉",
+          "duration": 20,
+          "supports": [
+            "16:9",
+            "9:16"
+          ],
+          "tech": [
+            "Canvas 2D",
+            "Wobbled Hand-Line Kit",
+            "Stick-Figure Rig",
+            "Hard Cuts Only",
+            "Second-Person Script"
+          ]
         }
       ]
     },
@@ -14407,6 +14494,97 @@ window.EXPLAINER_GALLERY_DATA = {
       ],
       "styleMd": "# Sports telestrator · Positional Play\n\n**24 seconds · 30 fps · 1920×1080 or 1080×1920 · minimal_pad**\n\nCan a winger create a goal without touching the ball? Follow navy seven. The winger\npulls crimson five away from the middle, giving ten a clear pass to nine. Keep the\nsame shirt numbers, attacking direction and pitch landmarks throughout the move.\n\n## Reference and artwork\n\nThe supplied cover for [What is Positional Play?](https://www.youtube.com/watch?v=dhmCwI5vAlE)\nby **@Tifo** sets the opening composition. The demo redraws its illustrated coach,\nmint sky, distant training ground and yellow sign in paths. The black bands outside\nthe thumbnail's active picture are omitted. The tactical play and camera blocking\nare original to this demo. [DK FALCON](https://www.youtube.com/watch?v=nAsLa3wWypQ)\nis the secondary reference for diagram-led storytelling. The supplied observations\nand their collection dates live in `style.json` under `benchmarkChannel` and `darkHorses`.\n\n- **Cover** — Shade the face with flat planes of rose, umber and mauve. Reserve\n  the finest ink lines for the eyes, brows and mouth. Keep the collar in deep navy.\n  Move the foreground portrait and distant skyline at different rates.\n- **Type** — Print one short instruction in black on a square-edged yellow\n  strip (`#FFDA59`). Cut the capitals tall and heavy with tight counters. Use\n  stable pitting and broken ink rings. The display alphabet in `letters` contains\n  the glyphs used by this film. Add paths for any new characters before changing copy.\n- **Pitch** — Mown emerald (`#2BCE7D`) with deep green shadow (`#128455`),\n  warm white chalk (`#FFFEF2`) and diagonal roof shade. The camera should still\n  reveal the ball and the pressure on it when the title is covered.\n- **Players** — Navy attacks, crimson (`#ED3651`) defends. Use cream rims,\n  shaded sidewalls and a short cast shadow. Keep numbers upright. Give the\n  black-and-white ball a separate shadow so its height reads during the finish.\n- **Pen** — Dashed lime (`#F5FF40`) follows the runner. Dashed crimson follows\n  the marker. Solid lime carries the pass. A translucent wedge shows the lane,\n  even while five is still blocking it. The freeze darkens the grass and lights\n  the relevant players one at a time.\n\n## Shot list\n\n| Time | Frame | Action and sound |\n| --- | --- | --- |\n| 0–3.2 s | Positional Play | Open on the complete illustrated cover. A stamp lands as the type settles. |\n| 3.2–7.2 s | Hold the width | Track the ten players towards goal. Circle seven, then draw the blocked pass from ten towards five. |\n| 7.2–11.4 s | Draw the marker | Shutter cut to a tight four-player freeze. Trace seven's run, five's response and the space behind five. |\n| 11.4–15.6 s | Open the lane | Restore the wide shot. Seven leads, five follows and ten releases the ball at 14.4 s. |\n| 15.6–20.4 s | The finish | Drop behind nine towards the stand. The keeper steps forward. Strike at 17.2 s, flex the net at 18.15 s and lift the crowd on the chime. |\n| 20.4–24 s | The decoy run | Cut overhead and replay the same move. Leave both dashed routes visible and return the light to seven. |\n\nThe stage carries the narration, phrase cues and Foley events. The visible copy\nis the cover, the shot instructions and the shirt numbers. Keep additional\nscoreboards, analytics cards and chapter rails out of the picture.\n\n## Camera and layout\n\nThe local Three.js perspective camera projects a metre-based pitch. Positive X\npoints at goal, Y is height and Z spans the width. The Canvas pass inks projected\ngeometry, including the net strands and seating. Use the same camera for the\nchalk, players, pen and ball. The focus distance follows the vertical span in\n`rig`. The shot clock drives motion, including crowd response and net recoil.\n\n- **Landscape** — Set the portrait on the left, centre the title over the right\n  two thirds and attack to the right. Anchor later signs to the left safe inset.\n- **Portrait** — Stack the two title lines above the portrait. Rotate the board\n  so play travels upfield and centre the signs across the top. Recompose the\n  finishing shot behind the striker in both formats.\n- **Readability** — Register each outlined word block using its actual print\n  rectangle in `st.frameTexts`. Use `st.drawText` for every shirt number.\n  Check the ball against nine as the pass arrives, the arrowheads near the\n  touchline and the title clearance above the coach. Inspect the final pose\n  as well as the cuts. The same seek must reproduce the same image.\n",
       "hasCard": true
+    },
+    {
+      "id": "satellite-logistics-desk",
+      "station": "05-finance-maps",
+      "stationTitleEn": "Business, Money & Global Maps",
+      "stationTitleZh": "商业拆解、财富逻辑与全球地图",
+      "order": 133,
+      "titleEn": "Satellite Logistics Desk",
+      "titleZh": "卫星地图物流纪录片",
+      "taglineEn": "Satellite-textured maps with red routes and serif pin plates, cut against highlighted documents, pictogram counts and blue stat blocks.",
+      "taglineZh": "卫星质感地图、红色航线与衬线地名牌，穿插荧光笔划线文件、象形图计数与蓝色数据块。",
+      "palette": [
+        "#0E2733",
+        "#123A63",
+        "#E23B3B",
+        "#F28C28",
+        "#5BB8F0",
+        "#FFE14A"
+      ],
+      "bgm": "docu_drone",
+      "bestForEn": [
+        "Logistics, shipping & supply-chain documentaries",
+        "Geopolitics and military-logistics explainers",
+        "Trade-route, shortage and infrastructure stories"
+      ],
+      "bestForZh": [
+        "物流、航运与供应链纪录片",
+        "地缘政治与军事后勤解析",
+        "贸易航线、短缺与基础设施叙事"
+      ],
+      "demoTitleEn": "Six Days, One Ship: How a Single Canal Stalled World Trade",
+      "demoTitleZh": "六天，一艘船：一条运河如何卡住全球贸易",
+      "duration": 20,
+      "supports": [
+        "16:9",
+        "9:16"
+      ],
+      "tech": [
+        "Canvas 2D",
+        "Procedural Satellite Terrain",
+        "Geographic Keyframe Camera",
+        "Pictogram Grid"
+      ],
+      "styleMd": "# 133 · Satellite Logistics Desk (`satellite-logistics-desk`)\n\n## Visual DNA & Aesthetic Direction\nDesigned for **logistics, shipping, supply-chain and geopolitics documentaries** where the argument lives on a map. The film alternates two worlds: a bright **satellite-textured map plate** and a dark **teal desk** carrying one piece of evidence at a time.\n- Land is a procedural satellite texture (noise relief lit from the north-west, green/boreal/desert biomes) clipped to hand-traced coastlines; ocean is deep navy with a shallow-water glow along every coast.\n- Places are **orange pins with serif label plates** (dark box, thin white border, white leader line). Plates keep a constant screen size at every zoom.\n- Movement of goods is a **red route line** that draws along real waypoints; the alternative or blocked path is the same red, **dashed**.\n- Evidence inserts on the desk: a **pictogram grid** (one icon per unit), a **paper document** with greeked body text and two real lines under a yellow highlighter, and a **stat block** (white heading, large blue figure, blue caption).\n\n## Color Palette & Material Tokens\n| Role | Hex | Usage |\n| :--- | :--- | :--- |\n| Desk Teal | `#0E2733` | Evidence-desk backdrop, portrait bands above and below the map |\n| Ocean Navy | `#123A63` | Sea fill (darkens to `#0A2444` at the edges) |\n| Route Red | `#E23B3B` | Route lines, the one unit that matters in a pictogram grid |\n| Pin Orange | `#F28C28` | Pin dots and the pulsing incident marker |\n| Stat Blue | `#5BB8F0` | Big figures and their caption line, nothing else |\n| Highlighter | `#FFE14A` | Document highlight sweeps only |\n\n## Typography\n- **Place names:** Georgia bold, white, inside the label plate (30px landscape, 34px portrait).\n- **Headings and figures:** Inter 800. One figure per beat, 104–170px.\n- **Documents:** Courier New bold for the title and the two quoted lines; every other line is a grey bar.\n\n## 4-Act Short-Film Choreography (20 Seconds)\n1. **Act 0 · One Canal (`0.0s–5.0s`)** — Extreme close-up on the pin, then a fast pull-out to an aerial wide as the red route races in from the east and continues to its destination. Stat block lands at `2.6s`.\n2. **Act 1 · The Detour (`5.0s–10.0s`)** — Cut to a medium push-in on the incident (pulsing orange rings, green-grey date tag). At `6.6s` the camera cranes back and south; the dashed detour draws around the continent and its stat lands at `8.9s`.\n3. **Act 2 · The Queue (`10.0s–15.0s`)** — Cut to the desk. Locked-off pictogram board with a slow 3.5% push: one red unit labelled above, 400 white units filling row by row while the blue counter climbs.\n4. **Act 3 · The Bill (`15.0s–20.0s`)** — A page rises onto the desk; the highlighter sweeps the two quoted lines (`16.2s`, `17.0s`); the page slides aside and the final figure settles on a static frame.\n\n## Camera Rules\n- The map camera is **geographic**: keyframes of `[time, lon, lat, pixels-per-degree]`, eased, with zoom interpolated in log space so a pull-out reads as one physical move.\n- One strong move per act (pull-out, crane-back). Evidence inserts stay nearly still.\n- Clouds sit on a parallax layer 12% faster than the ground. Cuts are a 0.14s dip to near-black, never a flash.\n\n## Dual-Aspect Rules (`16:9` Landscape & `9:16` Shorts)\n- **Landscape (`1920x1080`)**: the map is full-bleed. Stat blocks sit on open ocean, anchored to a lon/lat so they travel with the map, and stay above `y = H - 320`.\n- **Portrait (`1080x1920`)**: the map becomes a plate from `y = 330` to `y = 1250` between two desk bands. Act title goes in the top band (`y = 250`); the stat block goes in the bottom band, ending above `y = 1560` so it clears the caption.\n- Portrait cannot show a whole ocean route at once: **truck the camera with the route head** instead of zooming out.\n- Give every pin its own label offset per aspect; pins closer than 40px to the plate edge are hidden.\n\n## Audio & Sound Design Cues\n- **BGM**: `\"docu_drone\"`.\n- **SFX**: `sub_drop` + `whoosh` on the opening pull-out; `radar_ping` when a route arrives; `shutter` on each cut; `stamp` on the incident; `data_tick` while the pictogram grid fills; `paper_flip` and `marker` on the document; `chime` on each final figure.\n\n## Production Anti-Patterns\n- **Never** use a flat-colour or neon-outline map; the land must carry texture and relief.\n- **Never** put more than one figure on screen, or use Stat Blue for anything but figures.\n- **Never** fill a document with readable small print; only the highlighted lines are real text.\n- **Never** scale pin plates with the map zoom, and never let two plates overlap.\n- **Never** call `Math.random()` or `Date.now()`; terrain, clouds and greeked lines come from `noise2D`.\n",
+      "hasCard": false
+    },
+    {
+      "id": "marker-doodle-pov",
+      "station": "06-science-3d",
+      "stationTitleEn": "How Things Work & 3D Cutaways",
+      "stationTitleZh": "万物原理与三维视觉奇观",
+      "order": 134,
+      "titleEn": "Marker Doodle POV Explainer",
+      "titleZh": "马克笔涂鸦第二人称科普",
+      "taglineEn": "White-page marker doodles: tiny white-fill characters with one black line, black number cards, hand-printed title cards, a photo with a caps label, and cutaway scenes that put 'you' inside the subject.",
+      "taglineZh": "白底马克笔涂鸦：白色填充、单一黑线的小人物，黑底序号卡、手写标题卡、配大写标签的照片，以及把“你”放进主体内部的剖面场景。",
+      "palette": [
+        "#FFFFFF",
+        "#111111",
+        "#FF7A1A",
+        "#A9744A",
+        "#FF8A00",
+        "#FFD400"
+      ],
+      "bgm": "bento_warm",
+      "bestForEn": [
+        "\"What it's like to…\" and \"Every way you can…\" science lists",
+        "Dark-comedy biology, space and geology explainers",
+        "Second-person stories told with a mascot host"
+      ],
+      "bestForZh": [
+        "“如果你……会怎样”与“……的每一种方式”科普盘点",
+        "黑色幽默的生物、太空与地质解说",
+        "由吉祥物主持的第二人称故事"
+      ],
+      "demoTitleEn": "What It's Like to Fall Into a Volcano",
+      "demoTitleZh": "掉进火山是什么感觉",
+      "duration": 20,
+      "supports": [
+        "16:9",
+        "9:16"
+      ],
+      "tech": [
+        "Canvas 2D",
+        "Wobbled Hand-Line Kit",
+        "Stick-Figure Rig",
+        "Hard Cuts Only",
+        "Second-Person Script"
+      ],
+      "styleMd": "# 134 · Marker Doodle POV Explainer (`marker-doodle-pov`)\n\n## Visual DNA & Aesthetic Direction\nDesigned for **\"What it's like to…\" and \"Every way you can…\" science lists** told as dark comedy. It should look like one person drew it with one marker on printer paper.\n- **Characters are white.** White fill, one black line, dot eyes, tiny mouth. Colour on a character is a single accessory (the host's bow tie). Colour belongs to the *subject*: the plant, the rock, the lava.\n- **One line weight, in drawing units (7).** It never changes between objects; it only looks thicker because a close shot enlarges the whole drawing.\n- **Nothing is a perfect primitive.** Every outline goes through a seeded wobble (`shape`, `oval`, `stroke` in the demo).\n- **Empty page.** On white frames there is no ground line, no shadow, no background. Figures float, sized at 40–55% of frame height.\n- **Two characters.** The **host** talks to camera; **\"you\"** is the viewer's stand-in and is the one things happen to. Design your own pair; never reuse another creator's mascot.\n\n## Frame Types\n- **White-page frames:** two-shot (host and \"you\" side by side); title card (hand-printed caps title over one coloured drawing of the subject); photo + host (real photo on the left, Arial bold caps label under it, host pointing); reaction (host alone, right of centre); checklist (lowercase rows with a green tick or red cross).\n- **Black number card:** white hand-printed `NUMBER 1`, nothing else, held about 1s.\n- **Subject frames:** wide exterior with \"you\" small on it; macro of the same spot; cutaway slice with \"you\" inside; top-down with a radial gradient.\n\n## Color Palette & Material Tokens\n| Role | Hex | Usage |\n| :--- | :--- | :--- |\n| Page | `#FFFFFF` | Background and every character fill |\n| Line | `#111111` | Every outline, all text, number-card background |\n| Accessory | `#FF7A1A` | The host's one coloured item |\n| Subject flat | `#A9744A` | Main body of the subject (change per topic) |\n| Subject hot | `#FF8A00` → `#FFD400` | Liquids and glows, the only place gradients are allowed |\n| Tick / Cross | `#2FC12F` / `#E5342B` | Checklist marks only |\n\n## Typography\n- **Number and title cards:** Chalkboard SE / Comic Neue, caps, 150–160px, letter-spaced.\n- **Photo labels:** Arial 700 caps, 76px, centred under the photo.\n- **Checklists:** Arial 700 lowercase, 88px.\n- No other on-screen text. The demo's small subtitles stand in for narration.\n\n## Script Style\n- Greet the viewer in second person with a mock-polite insult, ask the question, answer it for them: *\"Hello, flammable friends. Ever wondered…? No? Well, let's find out.\"*\n- Count the list aloud (*\"Number one.\"*), then say the item's name alone as its own line.\n- One plain sentence of fact over the photo.\n- Then the sequence, to the viewer, present tense: *\"First, you… But you… So you…\"*\n- Cut to the host for one-word or one-line asides (*\"Briefly.\"*).\n- Close each item on a deadpan line that reads the bad news as good news.\n\n## 4-Act Short-Film Choreography (20 Seconds, 12 Shots)\n1. **Hello (`0.0–4.6s`)** — two-shot; cut-in close-up of \"you\" shaking its head; black number card.\n2. **Meet the subject (`4.6–8.6s`)** — title card with drawing; photo + label with the host pointing.\n3. **It happens (`8.6–12.4s`)** — wide exterior with a slow 7% push; macro as the ground gives way; host reaction.\n4. **Inside, then verdict (`12.4–20.0s`)** — cutaway as \"you\" lands; close float with a slow push; top-down pull-out; checklist and shrug.\n\n## Camera Rules\n- **Every transition is a hard cut.** No dissolves, wipes, flashes or slides.\n- White-page frames are **locked off**. Comedy comes from cutting to a closer or wider drawing, not from moving.\n- Only full-bleed subject frames move, and only slowly: a push of 7–10% or one settling pull-out.\n- Average shot length is 1–2 seconds. If a shot runs past 3s, cut to the host.\n- Animation is limited: a 2px idle bob, a mouth that flaps only during narration, and one clear action per shot.\n\n## Dual-Aspect Rules (`16:9` Landscape & `9:16` Shorts)\n- **Landscape:** photo or checklist left, host right with feet near `y = 800`.\n- **Portrait:** stack. Photo or checklist on top, host below with feet above `y = 1560`.\n- Cutaways may run off the top of the frame in landscape; in portrait keep the whole vessel visible.\n\n## Audio & Sound Design Cues\n- **BGM**: `\"bento_warm\"`, low.\n- **SFX**: `pop` on appearances and landings, `click` on cut-ins and ticks, `sub_drop` on the number card, `marker` on the title card, `whoosh` into subject frames, `stamp` on the last line.\n\n## Production Anti-Patterns\n- **Never** colour-fill a character, add a ground shadow, or draw a background on a white frame.\n- **Never** use `arc`/`rect` for a visible outline; route it through the wobble helpers.\n- **Never** vary line weight per object, or add camera shake, zooms or flashes to white frames.\n- **Never** put sentences on screen, and never draw the photo slot in a finished film: use a real photo.\n- **Never** copy an existing channel's characters, artwork or script lines.\n- **Never** call `Math.random()` or `Date.now()`; wobble comes from `noise2D`.\n",
+      "hasCard": false
     }
   ]
 };

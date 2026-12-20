@@ -652,17 +652,13 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="05-finance-maps"></a>
 <details>
-<summary><b>05 · 商业拆解与全球地图</b> &nbsp;<code>31 款</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
+<summary><b>05 · 商业拆解与全球地图</b> &nbsp;<code>32 款</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
 
 <br/>
 
 <p align="center">
   <a href="https://doorlessai.github.io/explainer-video/?lang=zh-CN#05-finance-maps">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/05-finance-maps-zh-dark.webp" />
-    <source media="(prefers-color-scheme: light)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/05-finance-maps-zh-light.webp" />
-    <img src="https://doorlessai.github.io/explainer-video/readme/stations/05-finance-maps-zh-light.webp" width="100%" alt="05 · 商业拆解与全球地图" />
-  </picture>
+  <img src="https://doorlessai.github.io/explainer-video/logo.svg" width="18" alt="" /> 32 款 · 在线预览全部画风 ↗
   </a>
 </p>
 
@@ -884,7 +880,11 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
       <sub>两军为最后一根胡萝卜远征，战马一口定胜负。</sub><br/>
       <sub>视觉对标 <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a>（9.71M 订阅）</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="https://doorlessai.github.io/explainer-video/demos/satellite-logistics-desk/index.html">▶ 六天，一艘船：一条运河如何卡住全球贸易</a><br/>
+      <a href="../../styles/satellite-logistics-desk/STYLE.md"><b>卫星地图物流纪录片</b></a><br/>
+      <sub>卫星质感地图、红色航线与衬线地名牌，穿插荧光笔划线文件、象形图计数与蓝色数据块。</sub>
+    </td>
   </tr>
 </table>
 
@@ -892,17 +892,13 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="06-science-3d"></a>
 <details>
-<summary><b>06 · 三维奇观与硬核科普</b> &nbsp;<code>33 款</code> &nbsp;<sub>@kurzgesagt · @nucleusmedicalmedia · @Lesics</sub></summary>
+<summary><b>06 · 三维奇观与硬核科普</b> &nbsp;<code>34 款</code> &nbsp;<sub>@kurzgesagt · @nucleusmedicalmedia · @Lesics</sub></summary>
 
 <br/>
 
 <p align="center">
   <a href="https://doorlessai.github.io/explainer-video/?lang=zh-CN#06-science-3d">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/06-science-3d-zh-dark.webp" />
-    <source media="(prefers-color-scheme: light)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/06-science-3d-zh-light.webp" />
-    <img src="https://doorlessai.github.io/explainer-video/readme/stations/06-science-3d-zh-light.webp" width="100%" alt="06 · 三维奇观与硬核科普" />
-  </picture>
+  <img src="https://doorlessai.github.io/explainer-video/logo.svg" width="18" alt="" /> 34 款 · 在线预览全部画风 ↗
   </a>
 </p>
 
@@ -1138,7 +1134,11 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
       <sub>从轨道望远镜出发，追踪黑洞引力如何弯折吸积盘的光。</sub><br/>
       <sub>视觉对标 <a href="https://www.youtube.com/@NASAGoddard">@NASAGoddard</a>（1.72M 订阅）</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="https://doorlessai.github.io/explainer-video/demos/marker-doodle-pov/index.html">▶ 掉进火山是什么感觉</a><br/>
+      <a href="../../styles/marker-doodle-pov/STYLE.md"><b>马克笔涂鸦第二人称科普</b></a><br/>
+      <sub>白底马克笔涂鸦：白色填充、单一黑线的小人物，黑底序号卡、手写标题卡、配大写标签的照片，以及把“你”放进主体内部的剖面场景。</sub>
+    </td>
   </tr>
 </table>
 

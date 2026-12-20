@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What It's Like to Fall Into a Volcano</title>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "../../runtime/stage.js";
+import { clamp, lerp, spring, noise2D, withAlpha } from "../../runtime/motion.js";
+import { drawStyledCaptions } from "../../runtime/cinema.js";
+
+// ---------------------------------------------------------------------------
+// Tokens
+// ---------------------------------------------------------------------------
+const C = {
+  page: "#FFFFFF", ink: "#111111", bow: "#FF7A1A",
+  rock: "#A9744A", rockDark: "#7C5233", pit: "#3A1E10",
+  lava: "#FF8A00", lavaHot: "#FFD400", crust: "#C4471C", crustLine: "#8E2A0C",
+  tick: "#2FC12F", cross: "#E5342B", smoke: "#C9C9C9",
+};
+const HAND = '"Chalkboard SE", "Comic Neue", "Comic Sans MS", "Marker Felt", cursive';
+const LABEL = 'Arial, "Helvetica Neue", Helvetica, sans-serif';
+const DURATION = 20;
+const LW = 7; // the one line weight, in character units; it scales with the drawing, never per object
+
+// shot list: [start, end, scene]
+const SHOTS = [
+  [0.0, 2.6, "hello"], [2.6, 3.6, "no"], [3.6, 4.6, "number"], [4.6, 6.6, "title"], [6.6, 8.6, "photo"],
+  [8.6, 10.4, "rimWide"], [10.4, 11.6, "rimMacro"], [11.6, 12.4, "react"], [12.4, 14.6, "cutaway"],
+  [14.6, 16.6, "float"], [16.6, 18.2, "topDown"], [18.2, 20.0, "verdict"],
+];
+const CAPTIONS = [
+  { start: 0.15, end: 2.55, text: "Hello, flammable friends. Ever wondered what it's like to fall into a volcano?" },
+  { start: 2.65, end: 3.55, text: "No? Well, let's find out." },
+  { start: 3.65, end: 4.55, text: "Number one." },
+  { start: 4.65, end: 6.55, text: "Lava lakes." },
+  { start: 6.65, end: 8.55, text: "A lava lake is a pool of melted rock at around a thousand degrees." },
+  { start: 8.65, end: 11.55, text: "First, you lean over the rim for a better look. The rim has other plans." },
+  { start: 12.45, end: 14.55, text: "But you don't sink. Lava is about three times denser than you are." },
+  { start: 14.65, end: 16.55, text: "So you float on top, like a very warm waterbed." },
+  { start: 16.7, end: 18.1, text: "Briefly." },
+  { start: 18.3, end: 19.9, text: "On the bright side, you didn't sink." },
+];
+const EVENTS = [
+  { t: 0.2, sfx: "pop", gain: 0.6 }, { t: 2.6, sfx: "click", gain: 0.6 }, { t: 3.6, sfx: "sub_drop", gain: 0.8 },
+  { t: 4.6, sfx: "marker", gain: 0.7 }, { t: 6.6, sfx: "paper_flip", gain: 0.6 }, { t: 8.6, sfx: "whoosh", gain: 0.5 },
+  { t: 10.4, sfx: "click", gain: 0.7 }, { t: 11.2, sfx: "glitch", gain: 0.4 }, { t: 11.6, sfx: "pop", gain: 0.5 },
+  { t: 12.4, sfx: "whoosh", gain: 0.7 }, { t: 13.3, sfx: "pop", gain: 0.8 }, { t: 14.6, sfx: "riser", gain: 0.5 },
+  { t: 15.4, sfx: "click", gain: 0.5 }, { t: 15.8, sfx: "click", gain: 0.5 }, { t: 16.6, sfx: "sub_drop", gain: 0.7 },
+  { t: 18.2, sfx: "pop", gain: 0.6 }, { t: 18.6, sfx: "click", gain: 0.7 }, { t: 19.1, sfx: "stamp", gain: 0.8 },
+];
+
+const st = new ExplainerStage({
+  id: "marker-doodle-pov", title: "What It's Like to Fall Into a Volcano",
+  duration: DURATION, fps: 30, bg: C.page, captions: CAPTIONS, events: EVENTS,
+  chapters: [
+    { title: "Hello", start: 0, end: 4.6 }, { title: "Lava lakes", start: 4.6, end: 8.6 },
+    { title: "The rim", start: 8.6, end: 12.4 }, { title: "The lake", start: 12.4, end: 18.2 }, { title: "Verdict", start: 18.2, end: 20 },
+  ],
+});
+st.meta.bgm = "bento_warm";
+st.meta.narration = CAPTIONS.map((c) => c.text).join(" ");
+const ctx = st.ctx;
+
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const ease = (x) => { const k = clamp(x, 0, 1); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const inQuad = (x) => clamp(x, 0, 1) ** 2;
+const pop = (t, at) => (t < at ? 0 : spring((t - at) * 1.6));
+const talking = (t) => CAPTIONS.some((c) => t >= c.start && t < c.end - 0.1);
+const P = () => st.isPortrait;
+const mid = () => ({ x: st.W / 2, y: P() ? 880 : 520 });
+
+// ---------------------------------------------------------------------------
+// Hand-drawn line kit: every shape goes through a seeded wobble, so nothing is a perfect primitive
+// ---------------------------------------------------------------------------
+function pen(w = LW, color = C.ink) { ctx.lineWidth = w; ctx.strokeStyle = color; ctx.lineCap = "round"; ctx.lineJoin = "round"; }
+function jit(pts, seed, amp) {
+  return pts.map(([x, y], i) => [x + noise2D(i * 1.7 + 0.3, seed * 0.37) * amp, y + noise2D(i * 2.3 + 5.1, seed * 0.53 + 9) * amp]);
+}
+function tracePts(pts, closed) {
+  const n = pts.length;
+  ctx.beginPath();
+  if (closed) {
+    const m0 = [(pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2];
+    ctx.moveTo(m0[0], m0[1]);
+    for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; ctx.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+    ctx.closePath();
+  } else {
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < n - 1; i++) { const a = pts[i], b = pts[i + 1]; ctx.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+    ctx.lineTo(pts[n - 1][0], pts[n - 1][1]);
+  }
+}
+function shape(pts, { fill = null, stroke = true, seed = 1, amp = 2.5, closed = true } = {}) {
+  tracePts(jit(pts, seed, amp), closed);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) ctx.stroke();
+}
+function oval(cx, cy, rx, ry, o = {}) {
+  const n = o.n || 14, pts = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
+  shape(pts, { amp: Math.min(rx, ry) * 0.04, ...o });
+}
+function stroke(pts, seed = 1, amp = 1.5) { shape(pts, { closed: false, seed, amp }); }
+function dot(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = C.ink; ctx.fill(); }
+
+// ---------------------------------------------------------------------------
+// Cast: white fill, black line, tiny faces. (x, y) is the ground point between the feet.
+// ---------------------------------------------------------------------------
+// "You": a stick person with one tuft of hair.
+function drawYou(x, y, s, t, o = {}) {
+  const { face = "neutral", look = 0, rot = 0, armL = [-52, -58], armR = [52, -58], legs = [[-18, 0], [18, 0]], shake = 0, tint = null } = o;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.translate(0, -90); ctx.rotate(rot); ctx.translate(0, 90);
+  pen();
+  stroke([[-12, -42], [legs[0][0] * 0.8, -20], legs[0]], 11); stroke([legs[0], [legs[0][0] - 12, legs[0][1]]], 12, 0.5);
+  stroke([[12, -42], [legs[1][0] * 0.8, -20], legs[1]], 13); stroke([legs[1], [legs[1][0] + 12, legs[1][1]]], 14, 0.5);
+  stroke([[-22, -96], [(armL[0] - 22) / 2 - 4, (armL[1] - 96) / 2], armL], 15);
+  stroke([[22, -96], [(armR[0] + 22) / 2 + 4, (armR[1] - 96) / 2], armR], 16);
+  shape([[-24, -110], [24, -110], [26, -74], [23, -40], [-23, -40], [-26, -74]], { fill: tint || C.page, seed: 21, amp: 1.5 });
+  const hx = Math.sin(shake) * 9, hy = -152;
+  oval(hx, hy, 47, 46, { fill: tint || C.page, seed: 3 });
+  stroke([[hx - 6, hy - 44], [hx - 12, hy - 62], [hx - 2, hy - 66]], 31, 0.5);
+  stroke([[hx + 4, hy - 45], [hx + 8, hy - 64], [hx + 18, hy - 60]], 32, 0.5);
+  const fx = hx + look * 12, ey = hy - 6;
+  if (face === "no") {
+    stroke([[fx - 23, ey], [fx - 8, ey]], 41, 0); stroke([[fx + 8, ey], [fx + 23, ey]], 42, 0);
+    stroke([[fx - 7, ey + 24], [fx + 7, ey + 24]], 43, 0);
+  } else if (face === "shock") {
+    pen(5);
+    for (const ex of [-17, 17]) { ctx.beginPath(); ctx.arc(fx + ex, ey - 2, 12, 0, Math.PI * 2); ctx.fillStyle = C.page; ctx.fill(); ctx.stroke(); dot(fx + ex, ey - 2, 3); }
+    ctx.beginPath(); ctx.ellipse(fx, ey + 26, 10, 8, 0, 0, Math.PI * 2); ctx.fillStyle = C.page; ctx.fill(); ctx.stroke();
+    pen();
+  } else {
+    dot(fx - 15, ey, 5); dot(fx + 15, ey, 5);
+    if (face === "happy") { ctx.beginPath(); ctx.arc(fx, ey + 14, 11, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+    else if (face === "worry") {
+      stroke([[fx - 24, ey - 18], [fx - 9, ey - 13]], 44, 0); stroke([[fx + 9, ey - 13], [fx + 24, ey - 18]], 45, 0);
+      stroke([[fx - 11, ey + 24], [fx - 4, ey + 19], [fx + 3, ey + 24], [fx + 10, ey + 20]], 46, 0);
+    } else stroke([[fx - 8, ey + 20], [fx + 8, ey + 20]], 47, 0);
+  }
+  ctx.restore();
+}
+
+// Host: a frog in an orange bow tie.
+function drawHost(x, y, s, t, o = {}) {
+  const { pose = "idle", face = "talk", look = 0 } = o;
+  const bob = Math.round(Math.sin(t * 4.4) * 2.5);
+  const open = face === "talk" && talking(t) ? 0.5 + 0.5 * Math.sin(t * 16) : 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  pen();
+  for (const sx of [-1, 1]) {
+    stroke([[sx * 13, -44], [sx * 16, -22], [sx * 17, 0]], 50 + sx);
+    stroke([[sx * 17, 0], [sx * 44, 0]], 52 + sx, 0.5);
+  }
+  const arm = { idle: [[-58, -66], [46, -70]], point: [[-100, -124], [46, -70]], wave: [[-84, -150 + Math.sin(t * 10) * 12], [46, -70]],
+    shrug: [[-74, -118], [74, -118]], wince: [[-44, -150], [44, -150]] }[pose];
+  stroke([[-28, -112 + bob], [(arm[0][0] - 28) / 2 - 6, (arm[0][1] - 112) / 2 + bob], [arm[0][0], arm[0][1] + bob]], 55);
+  stroke([[28, -112 + bob], [(arm[1][0] + 28) / 2 + 6, (arm[1][1] - 112) / 2 + bob], [arm[1][0], arm[1][1] + bob]], 56);
+  shape([[-30, -124 + bob], [30, -124 + bob], [33, -84 + bob], [28, -44], [-28, -44], [-33, -84 + bob]], { fill: C.page, seed: 57, amp: 1.5 });
+  const hy = -170 + bob;
+  for (const sx of [-1, 1]) oval(sx * 34, hy - 46, 25, 25, { fill: C.page, seed: 60 + sx, n: 10 });
+  oval(0, hy, 66, 44, { fill: C.page, seed: 63 });
+  // the head covers the lower half of each eye bump; redraw the top arcs so the outline stays continuous
+  for (const sx of [-1, 1]) {
+    if (face === "wince") { stroke([[sx * 46, hy - 64], [sx * 28, hy - 56], [sx * 46, hy - 48]], 66 + sx, 0); }
+    else dot(sx * 34 + look * 8, hy - 54, 7);
+  }
+  if (open > 0.25) { ctx.beginPath(); ctx.ellipse(0, hy + 12, 36, 4 + open * 10, 0, 0, Math.PI * 2); ctx.fillStyle = C.ink; ctx.fill(); }
+  else if (face === "wince") stroke([[-26, hy + 14], [-12, hy + 8], [0, hy + 14], [12, hy + 8], [26, hy + 14]], 68, 0);
+  else stroke([[-42, hy + 4], [0, hy + 18], [42, hy + 4]], 69, 0);
+  // bow tie
+  pen(5);
+  shape([[-3, -128 + bob], [-26, -142 + bob], [-26, -114 + bob]], { fill: C.bow, seed: 70, amp: 0.6 });
+  shape([[3, -128 + bob], [26, -142 + bob], [26, -114 + bob]], { fill: C.bow, seed: 71, amp: 0.6 });
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// Props
+// ---------------------------------------------------------------------------
+function flame(x, y, s, t, seed) {
+  const k = 1 + 0.18 * Math.sin(t * 22 + seed);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s * k); pen(5);
+  shape([[0, -40], [16, -14], [18, 6], [0, 18], [-18, 6], [-16, -14]], { fill: C.lavaHot, seed, amp: 1 });
+  shape([[0, -14], [8, 2], [0, 12], [-8, 2]], { fill: C.lava, stroke: false, seed: seed + 1, amp: 0.5 });
+  ctx.restore();
+}
+function puff(x, y, r, a, seed) {
+  if (a <= 0.02) return;
+  const k = Math.min(1, a * 3), lobes = [[-0.6, 0.1, 0.7], [0.55, 0.15, 0.75], [0, -0.35, 0.9], [0, 0.25, 0.8]];
+  pen(LW);
+  for (const [dx, dy, q] of lobes) oval(x + dx * r * k, y + dy * r * k, r * q * k, r * q * k * 0.86, { seed: seed + dx * 10, n: 10 });
+  for (const [dx, dy, q] of lobes) oval(x + dx * r * k, y + dy * r * k, r * q * k, r * q * k * 0.86, { fill: C.smoke, stroke: false, seed: seed + dx * 10, n: 10 });
+}
+function tickMark(x, y, s, p) {
+  if (p <= 0) return;
+  pen(12 * s, C.tick);
+  const a = [x, y], b = [x + 18 * s, y + 22 * s], c = [x + 52 * s, y - 30 * s];
+  const p1 = clamp(p * 2, 0, 1), p2 = clamp(p * 2 - 1, 0, 1);
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], p1), lerp(a[1], b[1], p1));
+  if (p2 > 0) ctx.lineTo(lerp(b[0], c[0], p2), lerp(b[1], c[1], p2));
+  ctx.stroke();
+}
+function crossMark(x, y, s, p) {
+  if (p <= 0) return;
+  pen(12 * s, C.cross);
+  const p1 = clamp(p * 2, 0, 1), p2 = clamp(p * 2 - 1, 0, 1), r = 24 * s;
+  ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + 2 * r * p1, y - r + 2 * r * p1); ctx.stroke();
+  if (p2 > 0) { ctx.beginPath(); ctx.moveTo(x + 2 * r, y - r); ctx.lineTo(x + 2 * r - 2 * r * p2, y - r + 2 * r * p2); ctx.stroke(); }
+}
+function lavaGradient(y0, y1) {
+  const g = ctx.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, C.lavaHot); g.addColorStop(1, C.lava);
+  return g;
+}
+
+// a soft-focus picture standing in for the real photo a finished film would use
+function drawPhoto(x, y, w, h, t) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.fillStyle = "#241410"; ctx.fillRect(x, y, w, h);
+  ctx.filter = "blur(22px)";
+  for (let i = 0; i < 7; i++) {
+    const bx = x + w * (0.1 + 0.8 * (0.5 + 0.5 * noise2D(i * 3.1, 2))), by = y + h * (0.25 + 0.6 * (0.5 + 0.5 * noise2D(i * 2.2, 7)));
+    ctx.fillStyle = i % 2 ? "#FF5A00" : "#FFB300"; ctx.beginPath(); ctx.ellipse(bx, by, w * 0.16, h * 0.12, i, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.filter = "blur(4px)";
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (let i = 0; i < 9; i++) {
+    const pts = [];
+    for (let j = 0; j < 6; j++) pts.push([x + w * (j / 5), y + h * (0.2 + i * 0.085) + noise2D(i * 1.3 + j * 0.9, 31) * h * 0.09]);
+    ctx.strokeStyle = i % 3 === 0 ? "#FFE680" : "#FF7A00"; ctx.lineWidth = 6 + (i % 4) * 5;
+    tracePts(pts, false); ctx.stroke();
+  }
+  ctx.filter = "blur(1.5px)"; ctx.fillStyle = "rgba(30,14,10,0.82)";
+  for (let i = 0; i < 11; i++) {
+    const px = x + w * (0.5 + 0.48 * noise2D(i * 4.7, 71)), py = y + h * (0.55 + 0.42 * noise2D(i * 3.3, 83));
+    const pts = []; for (let j = 0; j < 7; j++) { const a = (j / 7) * Math.PI * 2; pts.push([px + Math.cos(a) * w * 0.09 * (0.7 + 0.5 * noise2D(i + j, 5)), py + Math.sin(a) * h * 0.07 * (0.7 + 0.5 * noise2D(j, i + 9))]); }
+    tracePts(pts, true); ctx.fill();
+  }
+  ctx.filter = "none";
+  const v = ctx.createRadialGradient(x + w / 2, y + h / 2, h * 0.3, x + w / 2, y + h / 2, w * 0.75);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.45)");
+  ctx.fillStyle = v; ctx.fillRect(x, y, w, h);
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// Scenes. `lt` is local time inside the shot.
+// ---------------------------------------------------------------------------
+const SCENES = {
+  // 1.1 two-shot, eye level, locked off; both small with a lot of empty page
+  hello(t) {
+    const m = mid(), gy = m.y + (P() ? 260 : 250);
+    const hs = P() ? 1.9 : 2.3;
+    drawYou(m.x - 130 * hs, gy, hs, t, { face: "neutral", look: 1 });
+    drawHost(m.x + 120 * hs, gy, hs, t, { pose: t < 1.3 ? "wave" : "idle", look: -1 });
+  },
+  // 1.2 cut-in close-up for the "No?"
+  no(t) {
+    const m = mid();
+    drawYou(m.x, m.y + (P() ? 520 : 470), 3.3, t, { face: "no", shake: t * 13 });
+  },
+  // 1.3 black card, small quiet lettering
+  number(t, lt) {
+    ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, st.W, st.H);
+    st.drawText("NUMBER 1", st.W / 2, st.H * (P() ? 0.44 : 0.48), { size: P() ? 120 : 150, weight: 700, family: HAND, color: "#FFFFFF", align: "center", baseline: "middle", letterSpacing: 5 });
+  },
+  // 2.1 white title card: hand-printed title on top, one drawing under it
+  title(t, lt) {
+    const m = mid(), by = P() ? 1380 : 930, k = clamp(pop(t, 4.62), 0, 1.06);
+    st.drawText("LAVA LAKES", m.x, P() ? 470 : 180, { size: P() ? 124 : 160, weight: 700, family: HAND, color: C.ink, align: "center", letterSpacing: 5 });
+    ctx.save(); ctx.translate(m.x, by); ctx.scale(k, k); pen();
+    // smoke, cone, crater lip, lava
+    for (let i = 0; i < 3; i++) { const u = (lt * 0.35 + i / 3) % 1; puff(40 + i * 26 + u * 40, -560 - u * 130, 34 + u * 26, 1 - u, 90 + i); }
+    shape([[-360, 0], [-250, -150], [-150, -330], [-120, -440], [120, -440], [150, -330], [250, -150], [360, 0]], { fill: C.rock, seed: 80, amp: 5 });
+    const b = 1 + 0.05 * Math.sin(lt * 7);
+    shape([[-120, -440], [-126, -380], [-92, -330], [-70, -250], [-46, -300], [-18, -360], [16, -230], [44, -330], [76, -300], [100, -360], [126, -390], [120, -440], [60, -470 * b], [0, -482 * b], [-60, -470 * b]], { fill: C.lava, seed: 81, amp: 3 });
+    pen(5, C.rockDark);
+    stroke([[-250, -110], [-200, -190], [-170, -160]], 82); stroke([[210, -90], [180, -170], [150, -140]], 83); stroke([[-60, -80], [-20, -140], [20, -100]], 84);
+    ctx.restore();
+  },
+  // 2.2 the picture with its caps label on the left, host presenting on the right
+  photo(t, lt) {
+    const k = clamp(pop(t, 6.62), 0, 1);
+    const r = P() ? [150, 400, 780, 540] : [210, 140, 780, 530];
+    if (k > 0.5) drawPhoto(r[0], r[1], r[2], r[3], t);
+    st.drawText("LAVA LAKE", r[0] + r[2] / 2, r[1] + r[3] + (P() ? 84 : 92), { size: P() ? 62 : 76, weight: 700, family: LABEL, color: C.ink, align: "center", alpha: k > 0.5 ? 1 : 0 });
+    if (P()) drawHost(540, 1560, 1.4, t, { pose: "point", look: -1 });
+    else drawHost(1420, 800, 1.9, t, { pose: "point", look: -1 });
+  },
+  // 3.1 wide exterior, three-quarter view down onto the crater; slow push
+  rimWide(t, lt) {
+    const m = mid(), z = 1 + 0.07 * ease(lt / 1.8), cy = m.y + 110;
+    st.useCamera({ zoom: z, t }, () => {
+      pen();
+      shape([[m.x - 560, cy + 20], [m.x - 640, cy + 300], [m.x - 760, cy + 1300], [m.x + 760, cy + 1300], [m.x + 640, cy + 300], [m.x + 560, cy + 20]], { fill: C.rockDark, seed: 100, amp: 6 });
+      oval(m.x, cy, 560, 190, { fill: C.rock, seed: 101, n: 22 });
+      // the pit
+      ctx.save(); tracePts(jit(Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * Math.PI * 2; return [m.x + Math.cos(a) * 420, cy + 14 + Math.sin(a) * 118]; }), 102, 4), true); ctx.clip();
+      const g = ctx.createLinearGradient(0, cy - 110, 0, cy + 140);
+      g.addColorStop(0, C.pit); g.addColorStop(0.55, "#7A2E0C"); g.addColorStop(1, C.lava);
+      ctx.fillStyle = g; ctx.fillRect(m.x - 500, cy - 160, 1000, 340);
+      ctx.restore();
+      oval(m.x, cy + 14, 420, 118, { seed: 102, n: 22, amp: 4 });
+      pen(5, C.rockDark);
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + 0.2; stroke([[m.x + Math.cos(a) * 436, cy + 14 + Math.sin(a) * 126], [m.x + Math.cos(a) * 540, cy + Math.sin(a) * 180]], 110 + i, 1); }
+      for (let i = 0; i < 2; i++) { const u = (lt * 0.4 + i / 2) % 1; puff(m.x - 120 + i * 130, cy - 60 - u * 220, 40 + u * 40, 0.9 * (1 - u), 130 + i); }
+      const lean = 0.12 + 0.1 * Math.sin(lt * 2.2);
+      drawYou(m.x + 270, cy - 150, 0.95, t, { face: "happy", look: -1, rot: -lean, armL: [-58, -92], armR: [40, -50] });
+    });
+  },
+  // 3.2 macro on the rim: the same line is now very thick because the drawing is close
+  rimMacro(t, lt) {
+    const m = mid(), top = m.y + (P() ? 120 : 60);
+    const fall = inQuad(seg(lt, 0.75, 1.2));
+    pen(13);
+    const g = ctx.createLinearGradient(0, top + 150, 0, st.H);
+    g.addColorStop(0, C.pit); g.addColorStop(1, C.lava);
+    ctx.fillStyle = g; ctx.fillRect(0, top + 150, st.W, st.H);
+    shape([[-60, top + 40], [st.W * 0.3, top - 20], [st.W * 0.62, top + 10], [st.W + 60, top + 120], [st.W + 60, top + 330], [st.W * 0.62, top + 210], [st.W * 0.3, top + 180], [-60, top + 250]], { fill: C.rock, seed: 140, amp: 6 });
+    pen(9, C.rockDark);
+    for (let i = 0; i < 7; i++) { const x = st.W * (0.06 + i * 0.15); stroke([[x, top + 30 + i * 6], [x + 26, top + 120], [x + 8, top + 210 + i * 6]], 150 + i, 4); }
+    // the bit under your feet lets go
+    pen(11);
+    const px = m.x + 40, crack = seg(lt, 0.25, 0.7);
+    if (crack > 0) stroke([[px - 150, top + 10], [px - 110, top + 60 * crack], [px - 60, top + 30 + 90 * crack], [px + 20, top + 60 + 60 * crack], [px + 120, top + 30]], 160, 3);
+    for (let i = 0; i < 5; i++) { const u = seg(lt, 0.4 + i * 0.08, 1.2); if (u > 0) oval(px - 90 + i * 45, top + 150 + u * u * 520, 16 + i * 3, 13 + i * 2, { fill: C.rock, seed: 170 + i, n: 7 }); }
+    drawYou(px, top + 28 + fall * 620, 2.3, t, { face: "shock", look: -0.4, rot: -0.2 - fall * 0.9, armL: [-70, -150 + Math.sin(t * 30) * 14], armR: [74, -140 - Math.sin(t * 30) * 14], legs: [[-26, 0], [22, -6]] });
+  },
+  // 3.3 reaction shot: host alone, right of centre, on the empty page
+  react(t) {
+    if (P()) drawHost(560, 1180, 1.6, t, { pose: "wince", face: "wince" });
+    else drawHost(1320, 790, 2.0, t, { pose: "wince", face: "wince" });
+  },
+  // 4.1 cutaway on the white page: a slice through the crater, locked off like a diagram
+  cutaway(t, lt) {
+    const m = mid(), top = P() ? m.y - 430 : -40, bot = m.y + (P() ? 520 : 400), a = P() ? 430 : 620;
+    const U = (ax, b) => { ctx.beginPath(); ctx.moveTo(m.x - ax, top); ctx.bezierCurveTo(m.x - ax * 0.86, b + 90, m.x + ax * 0.86, b + 90, m.x + ax, top); };
+    pen();
+    U(a, bot); ctx.fillStyle = C.rock; ctx.fill(); ctx.stroke();
+    const surf = m.y + (P() ? 40 : -40);
+    ctx.save(); U(a - 60, bot - 50); ctx.clip();
+    const g = ctx.createLinearGradient(0, top, 0, surf);
+    g.addColorStop(0, "#5A2E16"); g.addColorStop(1, "#D4781C");
+    ctx.fillStyle = g; ctx.fillRect(m.x - a, top, a * 2, bot - top + 120);
+    // you: fall, land ON the surface, bob
+    const drop = inQuad(seg(lt, 0.1, 0.85));
+    const bobY = lt > 0.85 ? Math.sin((lt - 0.85) * 5) * 10 * Math.exp(-(lt - 0.85) * 0.9) : 0;
+    const yy = lerp(top - 80, surf + 6, drop) + bobY;
+    // the lake, drawn before you so you sit on top of it
+    const wave = []; for (let i = 0; i <= 14; i++) wave.push([m.x - a + (i / 14) * a * 2, surf + Math.sin(i * 1.4 + t * 3) * 7 + (lt > 0.85 ? Math.sin(i * 0.9 - (lt - 0.85) * 9) * 14 * Math.exp(-(lt - 0.85) * 2) : 0)]);
+    ctx.fillStyle = lavaGradient(surf, bot + 80);
+    tracePts([...wave, [m.x + a, bot + 200], [m.x - a, bot + 200]], true); ctx.fill();
+    pen(LW, C.crustLine); tracePts(wave, false); ctx.stroke();
+    pen();
+    if (lt < 0.85) drawYou(m.x, yy, P() ? 1.05 : 1.35, t, { face: "shock", rot: lt * 7, armL: [-66, -140], armR: [66, -140] });
+    else drawYou(m.x, yy + (P() ? 78 : 100), P() ? 1.05 : 1.35, t, { face: "neutral", rot: Math.PI / 2 - 0.06, look: 0, armL: [-58, -64], armR: [58, -64] });
+    ctx.restore();
+    pen(); U(a - 60, bot - 50); ctx.stroke();
+    if (lt > 0.85 && lt < 1.25) { pen(6); for (const sx of [-1, 1]) for (let i = 0; i < 2; i++) stroke([[m.x + sx * (70 + i * 40), surf - 16], [m.x + sx * (100 + i * 50), surf - 60 - i * 20]], 180 + i, 1); }
+  },
+  // 4.2 close on the surface; slow push while the mood changes
+  float(t, lt) {
+    const m = mid(), z = 1 + 0.1 * ease(lt / 2);
+    ctx.fillStyle = lavaGradient(0, st.H); ctx.fillRect(0, 0, st.W, st.H);
+    st.useCamera({ zoom: z, t }, () => {
+      for (let i = 0; i < 9; i++) {
+        const px = st.W * (0.5 + 0.62 * noise2D(i * 3.7, 201)) + Math.sin(t * 0.6 + i) * 14, py = st.H * (0.5 + 0.6 * noise2D(i * 2.9, 207));
+        if (Math.abs(px - m.x) < 330 && Math.abs(py - m.y) < 190) continue;
+        const pts = []; for (let j = 0; j < 8; j++) { const a = (j / 8) * Math.PI * 2; pts.push([px + Math.cos(a) * (120 + 60 * noise2D(i, j)), py + Math.sin(a) * (70 + 36 * noise2D(j, i + 3))]); }
+        pen(LW, C.crustLine); shape(pts, { fill: withAlpha(C.crust, 0.75), seed: 210 + i, amp: 6 });
+      }
+      const hot = lt > 0.95;
+      pen();
+      drawYou(m.x + 230, m.y + 70 + Math.sin(t * 2.4) * 8, 2.1, t, { face: hot ? "worry" : "happy", rot: -Math.PI / 2, look: 0, armL: [-60, -70], armR: [60, -70], tint: hot ? "#FFE9D6" : null });
+      if (lt > 0.8) flame(m.x + 250, m.y - 96, 1.5, t, 1);
+      if (lt > 1.2) flame(m.x - 10, m.y - 50, 1.3, t, 2);
+      if (lt > 1.55) flame(m.x - 250, m.y + 20, 1.7, t, 3);
+    });
+  },
+  // 4.3 top-down into the crater; pull-out that settles
+  topDown(t, lt) {
+    const m = { x: st.W / 2, y: st.H / 2 }, z = lerp(1.3, 1, ease(lt / 1.4)), R = Math.max(st.W, st.H);
+    const g = ctx.createRadialGradient(m.x, m.y, 60, m.x, m.y, R * 0.62);
+    g.addColorStop(0, C.lavaHot); g.addColorStop(0.3, C.lava); g.addColorStop(0.55, "#7A2E0C"); g.addColorStop(1, C.pit);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, st.W, st.H);
+    st.useCamera({ zoom: z, rotate: (1 - ease(lt / 1.4)) * 0.12, t }, () => {
+      pen(LW, C.crustLine);
+      oval(m.x, m.y, 300, 250, { seed: 230, n: 18, amp: 10 });
+      pen(LW, "#2A140A");
+      oval(m.x, m.y, 520, 440, { seed: 231, n: 20, amp: 14 }); oval(m.x, m.y, 760, 640, { seed: 232, n: 22, amp: 18 });
+      const u = seg(lt, 0, 1.5);
+      puff(m.x, m.y - u * 40, 46 + u * 90, 1 - u * 0.9, 240);
+    });
+  },
+  // 5.1 back on the page: the checklist, then the shrug
+  verdict(t, lt) {
+    const rows = [["didn't sink", 0.4, true], ["survived", 0.9, false]];
+    const fs = P() ? 70 : 88, x0 = P() ? 190 : 230, y0 = P() ? 620 : 400, gap = P() ? 120 : 140;
+    rows.forEach(([txt, at, ok], i) => {
+      const a = lt > at - 0.25 ? 1 : 0;
+      const tw = st.drawText(txt, x0, y0 + i * gap, { size: fs, weight: 700, family: LABEL, color: C.ink, alpha: a }).width || fs * txt.length * 0.6;
+      const mx = x0 + (P() ? 470 : 580);
+      if (ok) tickMark(mx, y0 + i * gap - 14, P() ? 1.15 : 1.1, seg(lt, at, at + 0.25));
+      else crossMark(mx, y0 + i * gap - 22, P() ? 1.15 : 1.1, seg(lt, at, at + 0.25));
+    });
+    const pose = lt > 1.1 ? "shrug" : "idle";
+    if (P()) drawHost(540, 1540, 1.5, t, { pose, look: 0 });
+    else drawHost(1420, 800, 1.9, t, { pose, look: -1 });
+  },
+};
+
+const DARK = new Set(["number", "rimWide", "rimMacro", "float", "topDown"]);
+st.start((t) => {
+  ctx.fillStyle = C.page; ctx.fillRect(0, 0, st.W, st.H);
+  const shot = SHOTS.find(([a, b]) => t >= a && t < b) || SHOTS[SHOTS.length - 1];
+  SCENES[shot[2]](t, t - shot[0]);
+  // plain subtitles for the silent demo; a narrated film turns them off with ?nocap=1
+  drawStyledCaptions(st, t, CAPTIONS, "minimal_whisper", DARK.has(shot[2]) ? {} : { color: "#141414" });
+});
+</script>
+</body>
+</html>

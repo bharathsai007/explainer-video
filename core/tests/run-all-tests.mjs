@@ -56,7 +56,7 @@ async function testCoreMotion() {
 async function testStylesCatalogAndDeterminism() {
   console.log("\n[2/8] Styles Catalog Schema & Static Determinism Audit");
   const styles = loadAllStyles();
-  assert.equal(styles.length, 132, `Expected 132 styles, found ${styles.length}`);
+  assert.equal(styles.length, 134, `Expected 134 styles, found ${styles.length}`);
   const benchmarks = styles.filter((s) => s.benchmarkChannel);
   assert.equal(benchmarks.length, 100, "Expected 100 YouTube benchmarks");
 
@@ -132,7 +132,7 @@ async function testMcpServer() {
       method: "tools/call",
       params: { name: "open_explainer_studio", arguments: {} },
     });
-    assert.equal(toolCall.result.structuredContent.allStyles.length, 132);
+    assert.equal(toolCall.result.structuredContent.allStyles.length, 134);
     assert.equal(toolCall.result.structuredContent.stations.length, 8);
 
     const specCall = await sendAndRecv({
@@ -434,7 +434,7 @@ async function testDocsAndReadmes(styles) {
 async function testRepoCliAndTrailer() {
   console.log("\n[8/8] Instant Repo-to-Video CLI & Official Sizzle Trailer Checks");
   const listOut = execFileSync(process.execPath, [path.join(REPO_ROOT, "core/cli.mjs"), "list"], { encoding: "utf-8" });
-  assert.ok(listOut.includes("132 Deterministic Templates"), "CLI list should report 132 templates");
+  assert.ok(listOut.includes("134 Deterministic Templates"), "CLI list should report 134 templates");
   assert.ok(listOut.includes("100+ YouTube 3D & animation styles"), "CLI list should include YouTube styles");
   assert.ok(isDirectCliRun(import.meta.url), "Cross-platform isDirectCliRun guard must match active script");
   const buildHelp = execFileSync(process.execPath, [path.join(REPO_ROOT, "core/build-film.mjs"), "--help"], { encoding: "utf-8" });

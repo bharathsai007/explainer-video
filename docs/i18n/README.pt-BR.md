@@ -652,17 +652,13 @@ Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em 
 
 <a id="05-finance-maps"></a>
 <details>
-<summary><b>05 · Negócios &amp; Mapas</b> &nbsp;<code>31 estilos</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
+<summary><b>05 · Negócios &amp; Mapas</b> &nbsp;<code>32 estilos</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
 
 <br/>
 
 <p align="center">
   <a href="https://doorlessai.github.io/explainer-video/?lang=pt-BR#05-finance-maps">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/05-finance-maps-en-dark.webp" />
-    <source media="(prefers-color-scheme: light)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/05-finance-maps-en-light.webp" />
-    <img src="https://doorlessai.github.io/explainer-video/readme/stations/05-finance-maps-en-light.webp" width="100%" alt="05 · Negócios & Mapas" />
-  </picture>
+  <img src="https://doorlessai.github.io/explainer-video/logo.svg" width="18" alt="" /> 32 estilos · Galeria de Estilos ↗
   </a>
 </p>
 
@@ -884,7 +880,11 @@ Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em 
       <sub>Two armies cross Europe for one carrot. A horse settles the dispute.</sub><br/>
       <sub>Inspired by <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a> (9.71M)</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="https://doorlessai.github.io/explainer-video/demos/satellite-logistics-desk/index.html">▶ Six Days, One Ship: How a Single Canal Stalled World Trade</a><br/>
+      <a href="../../styles/satellite-logistics-desk/STYLE.md"><b>Satellite Logistics Desk</b></a><br/>
+      <sub>Satellite-textured maps with red routes and serif pin plates, cut against highlighted documents, pictogram counts and blue stat blocks.</sub>
+    </td>
   </tr>
 </table>
 
@@ -892,17 +892,13 @@ Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em 
 
 <a id="06-science-3d"></a>
 <details>
-<summary><b>06 · Escala 3D &amp; Ciência</b> &nbsp;<code>33 estilos</code> &nbsp;<sub>@kurzgesagt · @nucleusmedicalmedia · @Lesics</sub></summary>
+<summary><b>06 · Escala 3D &amp; Ciência</b> &nbsp;<code>34 estilos</code> &nbsp;<sub>@kurzgesagt · @nucleusmedicalmedia · @Lesics</sub></summary>
 
 <br/>
 
 <p align="center">
   <a href="https://doorlessai.github.io/explainer-video/?lang=pt-BR#06-science-3d">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/06-science-3d-en-dark.webp" />
-    <source media="(prefers-color-scheme: light)" srcset="https://doorlessai.github.io/explainer-video/readme/stations/06-science-3d-en-light.webp" />
-    <img src="https://doorlessai.github.io/explainer-video/readme/stations/06-science-3d-en-light.webp" width="100%" alt="06 · Escala 3D & Ciência" />
-  </picture>
+  <img src="https://doorlessai.github.io/explainer-video/logo.svg" width="18" alt="" /> 34 estilos · Galeria de Estilos ↗
   </a>
 </p>
 
@@ -1138,7 +1134,11 @@ Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em 
       <sub>Follow light from an orbiting observatory to the warped image of a black hole’s disk.</sub><br/>
       <sub>Inspired by <a href="https://www.youtube.com/@NASAGoddard">@NASAGoddard</a> (1.72M)</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="https://doorlessai.github.io/explainer-video/demos/marker-doodle-pov/index.html">▶ What It's Like to Fall Into a Volcano</a><br/>
+      <a href="../../styles/marker-doodle-pov/STYLE.md"><b>Marker Doodle POV Explainer</b></a><br/>
+      <sub>White-page marker doodles: tiny white-fill characters with one black line, black number cards, hand-printed title cards, a photo with a caps label, and cutaway scenes that put 'you' inside the subject.</sub>
+    </td>
   </tr>
 </table>
 

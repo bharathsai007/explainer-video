@@ -1,6 +1,6 @@
 # Style Index · 100+ YouTube 3D & Animation Styles and Developer 3D Launches
 
-> **132 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
+> **134 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
 
 ## 01 · Product & App Showcases (产品揭幕与独立开发)
 
@@ -110,6 +110,7 @@
 | 82 | [`eastory-frontline-map`](../../../styles/eastory-frontline-map/STYLE.md) | **Animated Frontline War Map**<br>动态战线与兵团推进地图 | *The Eastern Front, 22 June – 13 July 1944* | Historical campaign maps, Territorial change over time | `docu_drone` | @eastory |
 | 83 | [`geohistory-map-chronicle`](../../../styles/geohistory-map-chronicle/STYLE.md) | **Flat Atlas & Border Timelapse**<br>平面历史版图演变图 | *German Reunification, 1989–1990* | Border changes, Diplomatic history | `docu_drone` | @GeoHistory (1.04M) |
 | 84 | [`oversimplified-history-stage`](../../../styles/oversimplified-history-stage/STYLE.md) | **Comic Character & Map History**<br>Q版卡通趣味历史地图 | *The War of the Last Carrot* | History spoofs, Animated campaign maps | `editorial_pulse` | @OverSimplified (9.71M) |
+| 133 | [`satellite-logistics-desk`](../../../styles/satellite-logistics-desk/STYLE.md) | **Satellite Logistics Desk**<br>卫星地图物流纪录片 | *Six Days, One Ship: How a Single Canal Stalled World Trade* | Logistics, shipping & supply-chain documentaries, Geopolitics and military-logistics explainers | `docu_drone` | - |
 
 ## 06 · How Things Work & 3D Cutaways (万物原理与三维视觉奇观)
 
@@ -148,6 +149,7 @@
 | 115 | [`canon-ship-turntable`](../../../styles/canon-ship-turntable/STYLE.md) | **Cinematic Ship Turntable**<br>影视舰船美学转台拆解 | *Why Does the Magpie Have Such Long Legs?* | Fictional spacecraft design critiques, Vehicle scale comparisons | `editorial_pulse` | @ECHenry (246K) |
 | 116 | [`globaldata-3d-scale`](../../../styles/globaldata-3d-scale/STYLE.md) | **Dark Studio 3D Scale Arena**<br>纯黑摄影棚级 3D 尺度排队对比 | *How Big Is Our Moon? 16 Worlds to Scale* | Moon and planet diameters, Natural history specimens | `docu_drone` | @globaldata1 (804K) |
 | 117 | [`nasa-cosmos-sim`](../../../styles/nasa-cosmos-sim/STYLE.md) | **Scientific Orbital & Space Simulation**<br>科学级天体与轨道三维仿真 | *Light Around a Black Hole* | Space observatories, Stellar outflows | `docu_drone` | @NASAGoddard (1.72M) |
+| 134 | [`marker-doodle-pov`](../../../styles/marker-doodle-pov/STYLE.md) | **Marker Doodle POV Explainer**<br>马克笔涂鸦第二人称科普 | *What It's Like to Fall Into a Volcano* | "What it's like to…" and "Every way you can…" science lists, Dark-comedy biology, space and geology explainers | `bento_warm` | - |
 
 ## 07 · Mindset, Psychology & Books (认知心理、自律觉醒与拆书)
 

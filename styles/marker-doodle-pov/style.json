@@ -1,0 +1,44 @@
+{
+  "id": "marker-doodle-pov",
+  "station": "06-science-3d",
+  "stationTitleEn": "How Things Work & 3D Cutaways",
+  "stationTitleZh": "万物原理与三维视觉奇观",
+  "order": 134,
+  "titleEn": "Marker Doodle POV Explainer",
+  "titleZh": "马克笔涂鸦第二人称科普",
+  "taglineEn": "White-page marker doodles: tiny white-fill characters with one black line, black number cards, hand-printed title cards, a photo with a caps label, and cutaway scenes that put 'you' inside the subject.",
+  "taglineZh": "白底马克笔涂鸦：白色填充、单一黑线的小人物，黑底序号卡、手写标题卡、配大写标签的照片，以及把“你”放进主体内部的剖面场景。",
+  "palette": [
+    "#FFFFFF",
+    "#111111",
+    "#FF7A1A",
+    "#A9744A",
+    "#FF8A00",
+    "#FFD400"
+  ],
+  "bgm": "bento_warm",
+  "bestForEn": [
+    "\"What it's like to…\" and \"Every way you can…\" science lists",
+    "Dark-comedy biology, space and geology explainers",
+    "Second-person stories told with a mascot host"
+  ],
+  "bestForZh": [
+    "“如果你……会怎样”与“……的每一种方式”科普盘点",
+    "黑色幽默的生物、太空与地质解说",
+    "由吉祥物主持的第二人称故事"
+  ],
+  "demoTitleEn": "What It's Like to Fall Into a Volcano",
+  "demoTitleZh": "掉进火山是什么感觉",
+  "duration": 20,
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "Wobbled Hand-Line Kit",
+    "Stick-Figure Rig",
+    "Hard Cuts Only",
+    "Second-Person Script"
+  ]
+}
